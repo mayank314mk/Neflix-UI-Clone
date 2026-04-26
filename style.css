@@ -202,6 +202,7 @@ input:focus {
     font-size: min(26px, min(4vh, 0.04 * var(--maxxheight)));
     aspect-ratio: 211/56;
     height: min(56px, min(9vh, 0.09 * var(--maxxheight)));
+    aspect-ratio: 211/56;
 }
 
 .getstart:hover {
@@ -474,7 +475,8 @@ section {
     input {
         margin-top: 10px;
         width: min(80vw, 291px);
-        height: 45px;
+        height: auto;
+        aspect-ratio: 291/45;
         font-size: min(16px, 4vw);
         padding-left: min(5vw, 11px);
         padding-top: 0;
@@ -482,7 +484,8 @@ section {
     }
     .getstart{
         width: min(156px,43vw);
-        height: 45px;
+        aspect-ratio: 156/45;
+        height: auto;
         font-size: min(18px,5vw);
     }
     input::placeholder {
