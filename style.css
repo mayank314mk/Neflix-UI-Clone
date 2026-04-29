@@ -172,7 +172,9 @@ input {
     border: none;
     border-radius: 5px;
     border: 0.1px solid #ebebeb62;
+    /* aspect-ratio: 642 / 65; */
     width: 30vw;
+    max-width: 576px;
 }
 
 input::placeholder {
@@ -399,7 +401,7 @@ section {
 .gridd {
     margin: min(50px, min(8.4vh, 0.084 * var(--maxxheight))) 0;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(307px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(307px,100%), 1fr));
     row-gap: min(10px, min(1.6vh, 0.016 * var(--maxxheight)));
 }
 
@@ -413,7 +415,7 @@ section {
     margin-bottom: min(100px, min(16.8vh, 0.168 * var(--maxxheight)));
 }
 
-@media (max-aspect-ratio: 16/9) and (max-width: 800px) {
+@media (max-width: 800px) and (min-height: 600px) {
     .bg {
         height: 80svh;
     }
@@ -423,12 +425,12 @@ section {
     }
 
     .navbar img {
-        width: min(89px, 30vw);
+        width: min(89px, 25vw);
     }
 
     select {
-        height: min(30px, 10vw);
-        font-size: min(14px, 20vw);
+        height: min(30px, 8.3vw);
+        font-size: min(14px, 3.8vw);
     }
 
     .navbar {
@@ -441,8 +443,8 @@ section {
     }
 
     .navbar button {
-        height: min(30px, 10vw);
-        font-size: min(14px, 6vw);
+        height: min(30px, 8.3vw);
+        font-size: min(14px, 3.8vw);
     }
 
     .maintext {
@@ -474,22 +476,26 @@ section {
 
     input {
         margin-top: 10px;
-        width: min(80vw, 291px);
+        width: 80vw;
+        /* min-width: 0; */
         height: auto;
+        max-height: 45px;
         aspect-ratio: 291/45;
         font-size: min(16px, 4vw);
+        /* font-size: 100%; */
         padding-left: min(5vw, 11px);
         padding-top: 0;
         padding-bottom: 0;
+    }
+    input::placeholder {
+        font-size: min(14px,4vw);
+        /* font-size: 100%; */
     }
     .getstart{
         width: min(156px,43vw);
         aspect-ratio: 156/45;
         height: auto;
         font-size: min(18px,5vw);
-    }
-    input::placeholder {
-        font-size: min(14px,4vw);
     }
     section{
         width: 85vw;
@@ -512,7 +518,7 @@ section {
         width: 80%;
     }
     .imagess div{
-        font-size: min(54px,15vw);
+        font-size: min(15vw);
     }
     .cards{
         flex-direction: column;
@@ -520,29 +526,33 @@ section {
     }
     .card{
         width: 100%;
-        height: 230px;
+        height: min(230px, 81vw);
         padding: min(18px,5vw);
         box-sizing: border-box;
     }
     .ct1{
-        font-size: min(18px,5vw);
+        font-size: min(18px,6.4vw);
+        /* font-size: 18px; */
         line-height: normal;
     }
     .ct2{
-        font-size: min(14px,4vw);
+        font-size: min(14px,5vw);
+        /* font-size: 14px; */
         line-height: normal;
     }
     .card img{
-        width: min(72px,20vw);
-        height: min(72px,20vw);
+        width: min(72px,26vw); 
+        height: min(72px,26vw);
+        /* width: 72px;
+        height: 72px; */
     }
     .faq{
         gap:7px;
     }
     .que{
-        height: 70px;
+        height: min(70px,20vw);
         padding: 0 7%;
-        font-size: min(18px,110%);
+        font-size: min(18px,5vw);
     }
     .que img{
         width: 10%;
@@ -558,6 +568,10 @@ section {
     }
     .join input{
         width: 85vw;
+        height: auto;
+        flex-grow:1;
+        min-width: 0;
+        max-height: 45px;
     }
     .info2{
         align-items: flex-start;
